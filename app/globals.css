@@ -1,0 +1,118 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  /* Newtro Korean café palette */
+  --color-cream: #faf6ee;
+  --color-cream-deep: #f3eada;
+  --color-paper: #fffdf6;
+  --color-ink: #2b1810;
+  --color-ink-soft: #5c4338;
+  --color-ink-mute: #8a7464;
+
+  --color-tomato: #e8462f;
+  --color-tomato-soft: #ffd9d2;
+  --color-mustard: #f4b829;
+  --color-mustard-soft: #ffe9b2;
+  --color-mint: #6fae74;
+  --color-mint-soft: #d4ead6;
+  --color-peach: #ffaec0;
+  --color-sky: #6cb7dd;
+
+  --font-sans:
+    var(--font-pretendard), Pretendard, -apple-system, BlinkMacSystemFont,
+    system-ui, "Apple SD Gothic Neo", sans-serif;
+  --font-display: var(--font-display), "Black Han Sans", var(--font-sans);
+  --font-hand: var(--font-hand), "Gaegu", "Pretendard", cursive;
+}
+
+:root {
+  --background: #faf6ee;
+  --foreground: #2b1810;
+  --font-pretendard:
+    "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont,
+    system-ui, "Apple SD Gothic Neo", sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-pretendard);
+  font-feature-settings: "ss01", "ss02", "cv01";
+
+  /* Subtle paper-grain dotted texture */
+  background-image:
+    radial-gradient(rgba(43, 24, 16, 0.06) 1px, transparent 1px),
+    radial-gradient(rgba(43, 24, 16, 0.04) 1px, transparent 1px);
+  background-size:
+    24px 24px,
+    24px 24px;
+  background-position:
+    0 0,
+    12px 12px;
+}
+
+/* ---------- Decorative utilities ---------- */
+
+.wavy-underline {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='14' viewBox='0 0 120 14'><path d='M2 7 Q 12 0 22 7 T 42 7 T 62 7 T 82 7 T 102 7 T 122 7' stroke='%23e8462f' stroke-width='4' fill='none' stroke-linecap='round'/></svg>");
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+  background-size: auto 12px;
+  padding-bottom: 14px;
+}
+
+.dashed-receipt {
+  background-image: linear-gradient(
+    to right,
+    #5c4338 50%,
+    transparent 50%
+  );
+  background-size: 12px 2px;
+  background-repeat: repeat-x;
+  height: 2px;
+}
+
+.sticker-shadow {
+  filter: drop-shadow(2px 4px 0 rgba(43, 24, 16, 0.18));
+}
+
+.tape-yellow::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 88px;
+  height: 22px;
+  background: rgba(244, 184, 41, 0.85);
+  border: 1px dashed rgba(43, 24, 16, 0.25);
+  border-radius: 2px;
+  box-shadow: 1px 2px 0 rgba(43, 24, 16, 0.1);
+}
+
+.tape-tomato::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  right: 24px;
+  transform: rotate(6deg);
+  width: 64px;
+  height: 22px;
+  background: rgba(232, 70, 47, 0.8);
+  border: 1px dashed rgba(43, 24, 16, 0.25);
+  border-radius: 2px;
+}
+
+/* ---------- Scrollbar ---------- */
+
+.custom-scrollbar::-webkit-scrollbar { height: 8px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #e8d8c0; border-radius: 10px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #d5c0a2; }
+
+.custom-scrollbar-dark::-webkit-scrollbar { height: 8px; }
+.custom-scrollbar-dark::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar-dark::-webkit-scrollbar-thumb { background: #4a3526; border-radius: 10px; }
+.custom-scrollbar-dark::-webkit-scrollbar-thumb:hover { background: #6b4d36; }
